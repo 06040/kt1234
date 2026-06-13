@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+  background: #f4f7fb;
+}
+a { color: #0f766e; text-decoration: none; }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: #ffffff;
+  border-bottom: 1px solid #d8dee9;
+}
+.brand { font-weight: 700; font-size: 20px; color: #0f172a; }
+.nav { display: flex; gap: 12px; align-items: center; }
+.container { width: min(1180px, calc(100% - 32px)); margin: 28px auto; }
+.hero {
+  display: grid;
+  gap: 16px;
+  padding: 32px;
+  background: linear-gradient(135deg, #ffffff, #e7f4f1);
+  border: 1px solid #d8dee9;
+  border-radius: 8px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.panel, .card {
+  background: #ffffff;
+  border: 1px solid #d8dee9;
+  border-radius: 8px;
+  padding: 18px;
+}
+.stack { display: grid; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.between { justify-content: space-between; }
+.button, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button.secondary { background: #334155; }
+.button.danger, button.danger { background: #b42318; }
+input, textarea {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+  font: inherit;
+  background: #ffffff;
+}
+textarea { min-height: 110px; resize: vertical; }
+label { display: grid; gap: 6px; font-weight: 700; }
+.muted { color: #64748b; }
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 12px;
+  font-weight: 700;
+}
+table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 8px; overflow: hidden; }
+th, td { padding: 11px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+th { background: #edf2f7; }
+.error { color: #b42318; font-weight: 700; }
+@media (max-width: 720px) {
+  .topbar { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .hero { padding: 22px; }
+}

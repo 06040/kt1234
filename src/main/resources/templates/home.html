@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LearnSpace</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">LearnSpace</div>
+    <nav class="nav">
+        <a class="button secondary" th:href="@{/auth/register}">Регистрация</a>
+        <a class="button" th:href="@{/auth/login}">Войти</a>
+    </nav>
+</header>
+<main class="container stack">
+    <section class="hero">
+        <h1>Платформа онлайн-курсов</h1>
+        <p>Курсы, расписание, роли студента, преподавателя и администратора в одном рабочем интерфейсе.</p>
+    </section>
+    <section class="stack">
+        <div class="row between">
+            <h2>Опубликованные курсы</h2>
+        </div>
+        <div class="grid">
+            <article class="card" th:each="course : ${courses}">
+                <span class="badge" th:text="${course.category}">Backend</span>
+                <h3 th:text="${course.title}">Название курса</h3>
+                <p th:text="${course.summary}">Описание</p>
+                <p class="muted">
+                    <span th:text="${course.difficulty}">Уровень</span>
+                    <span> · </span>
+                    <span th:text="${course.durationHours}">0</span><span> ч.</span>
+                </p>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

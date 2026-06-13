@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Студент</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">Кабинет студента</div>
+    <nav class="nav">
+        <span th:text="${user.fullName}">Студент</span>
+        <form th:action="@{/auth/logout}" method="post"><button class="secondary" type="submit">Выйти</button></form>
+    </nav>
+</header>
+<main class="container stack">
+    <section class="panel stack">
+        <h2>Мои курсы</h2>
+        <table>
+            <thead><tr><th>Курс</th><th>Статус</th></tr></thead>
+            <tbody>
+            <tr th:each="enrollment : ${enrollments}">
+                <td th:text="${enrollment.course.title}">Курс</td>
+                <td th:text="${enrollment.status}">ACTIVE</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(enrollments)}"><td colspan="2">Вы ещё не записаны на курсы</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <section class="panel stack">
+        <h2>Доступные курсы</h2>
+        <div class="grid">
+            <article class="card" th:each="course : ${courses}">
+                <span class="badge" th:text="${course.category}">Категория</span>
+                <h3 th:text="${course.title}">Курс</h3>
+                <p th:text="${course.summary}">Описание</p>
+                <p class="muted">Преподаватель: <span th:text="${course.teacher.fullName}">Имя</span></p>
+                <form th:action="@{/student/courses/{id}/enroll(id=${course.id})}" method="post">
+                    <button type="submit">Записаться</button>
+                </form>
+            </article>
+        </div>
+    </section>
+    <section class="panel stack">
+        <h2>Расписание</h2>
+        <table>
+            <thead><tr><th>Событие</th><th>Когда</th><th>Место</th><th>Кто ведёт</th></tr></thead>
+            <tbody>
+            <tr th:each="event : ${schedule}">
+                <td><strong th:text="${event.heading}">Событие</strong><br><span class="muted" th:text="${event.notes}"></span></td>
+                <td><span th:text="${#temporals.format(event.startsAt, 'dd.MM.yyyy HH:mm')}"></span> - <span th:text="${#temporals.format(event.endsAt, 'HH:mm')}"></span></td>
+                <td th:text="${event.place}">Онлайн</td>
+                <td th:text="${event.speaker}">Спикер</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

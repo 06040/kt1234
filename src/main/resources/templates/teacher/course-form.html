@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Курс</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar"><a class="brand" th:href="@{/}">LearnSpace</a></header>
+<main class="container">
+    <section class="panel stack">
+        <h1 th:text="${course.id == null ? 'Добавить курс' : 'Изменить курс'}">Курс</h1>
+        <form class="stack" th:action="${action}" method="post">
+            <label>Название<input name="title" th:value="${course.title}" required></label>
+            <label>Краткое описание<input name="summary" th:value="${course.summary}"></label>
+            <label>Полное описание<textarea name="description" th:text="${course.description}"></textarea></label>
+            <div class="grid">
+                <label>Категория<input name="category" th:value="${course.category}"></label>
+                <label>Сложность<input name="difficulty" th:value="${course.difficulty}"></label>
+                <label>Длительность, часов<input name="durationHours" type="number" min="1" th:value="${course.durationHours}"></label>
+            </div>
+            <label class="row"><input style="width:auto" name="published" type="checkbox" value="true" th:checked="${course.published}"> Опубликован</label>
+            <button type="submit">Сохранить</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-add-indexes
+      author: developer
+      changes:
+        - createIndex:
+            tableName: users
+            indexName: idx_users_email
+            columns:
+              - column:
+                  name: email
+        - createIndex:
+            tableName: courses
+            indexName: idx_courses_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: lessons
+            indexName: idx_lessons_section
+            columns:
+              - column:
+                  name: section_id
+        - createIndex:
+            tableName: user_progress
+            indexName: idx_progress_user_course
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: course_id
+        - createIndex:
+            tableName: submissions
+            indexName: idx_submissions_user_assignment
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: assignment_id

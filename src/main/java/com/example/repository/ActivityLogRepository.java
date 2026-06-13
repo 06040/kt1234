@@ -1,0 +1,11 @@
+package com.example.repository;
+
+import com.example.entity.ActivityLog;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> {
+    @EntityGraph(attributePaths = "actor")
+    List<ActivityLog> findTop50ByOrderByCreatedAtDesc();
+}

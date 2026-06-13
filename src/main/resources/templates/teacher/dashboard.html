@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Преподаватель</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">Кабинет преподавателя</div>
+    <nav class="nav">
+        <span th:text="${user.fullName}">Преподаватель</span>
+        <form th:action="@{/auth/logout}" method="post"><button type="submit">Выйти</button></form>
+    </nav>
+</header>
+<main class="container stack">
+    <section class="panel stack">
+        <div class="row between">
+            <h2>Мои курсы</h2>
+            <a class="button" th:href="@{/teacher/courses/new}">Добавить курс</a>
+        </div>
+        <table>
+            <thead><tr><th>Курс</th><th>Статус</th><th>Действия</th></tr></thead>
+            <tbody>
+            <tr th:each="course : ${courses}">
+                <td><strong th:text="${course.title}">Курс</strong><br><span class="muted" th:text="${course.summary}"></span></td>
+                <td th:text="${course.published ? 'Опубликован' : 'Черновик'}">Статус</td>
+                <td class="row">
+                    <a class="button secondary" th:href="@{/teacher/courses/{id}/edit(id=${course.id})}">Изменить</a>
+                    <form th:action="@{/teacher/courses/{id}/delete(id=${course.id})}" method="post"><button class="danger" type="submit">Удалить</button></form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(courses)}"><td colspan="3">Курсов пока нет</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="panel stack">
+        <h2>Студенты на моих курсах</h2>
+        <table>
+            <thead><tr><th>Курс</th><th>Студент</th><th>Email</th><th>Статус записи</th><th>Дата записи</th></tr></thead>
+            <tbody>
+            <tr th:each="enrollment : ${enrollments}">
+                <td th:text="${enrollment.course.title}">Курс</td>
+                <td th:text="${enrollment.student.fullName}">Студент</td>
+                <td th:text="${enrollment.student.email}">email</td>
+                <td th:text="${enrollment.status}">ACTIVE</td>
+                <td th:text="${#temporals.format(enrollment.createdAt, 'dd.MM.yyyy HH:mm')}">date</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(enrollments)}"><td colspan="5">Пока никто не записался на ваши курсы</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="panel stack">
+        <div class="row between">
+            <h2>Расписание</h2>
+            <a class="button" th:href="@{/teacher/schedule/new}">Добавить событие</a>
+        </div>
+        <table>
+            <thead><tr><th>Событие</th><th>Когда</th><th>Действия</th></tr></thead>
+            <tbody>
+            <tr th:each="event : ${schedule}">
+                <td><strong th:text="${event.heading}">Событие</strong><br><span class="muted" th:text="${event.notes}"></span></td>
+                <td><span th:text="${#temporals.format(event.startsAt, 'dd.MM.yyyy HH:mm')}"></span> - <span th:text="${#temporals.format(event.endsAt, 'HH:mm')}"></span></td>
+                <td class="row">
+                    <a class="button secondary" th:href="@{/teacher/schedule/{id}/edit(id=${event.id})}">Изменить</a>
+                    <form th:action="@{/teacher/schedule/{id}/delete(id=${event.id})}" method="post"><button class="danger" type="submit">Удалить</button></form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(schedule)}"><td colspan="3">Расписание пустое</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

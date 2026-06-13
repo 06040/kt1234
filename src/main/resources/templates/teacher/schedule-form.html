@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Расписание</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar"><a class="brand" th:href="@{/}">LearnSpace</a></header>
+<main class="container">
+    <section class="panel stack">
+        <h1 th:text="${event.id == null ? 'Добавить событие' : 'Изменить событие'}">Событие</h1>
+        <form class="stack" th:action="${action}" method="post">
+            <label>Название<input name="heading" th:value="${event.heading}" required></label>
+            <label>Описание<textarea name="notes" th:text="${event.notes}"></textarea></label>
+            <div class="grid">
+                <label>Место<input name="place" th:value="${event.place}"></label>
+                <label>Спикер<input name="speaker" th:value="${event.speaker}"></label>
+            </div>
+            <div class="grid">
+                <label>Начало<input name="startsAt" type="datetime-local" th:value="${event.startsAt != null ? #temporals.format(event.startsAt, 'yyyy-MM-dd''T''HH:mm') : ''}" required></label>
+                <label>Конец<input name="endsAt" type="datetime-local" th:value="${event.endsAt != null ? #temporals.format(event.endsAt, 'yyyy-MM-dd''T''HH:mm') : ''}" required></label>
+            </div>
+            <button type="submit">Сохранить</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

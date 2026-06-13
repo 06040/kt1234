@@ -1,0 +1,153 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-progress-submissions
+      author: developer
+      changes:
+        - createTable:
+            tableName: user_progress
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_progress_user
+                    references: users(id)
+              - column:
+                  name: course_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_progress_course
+                    references: courses(id)
+              - column:
+                  name: completed_lessons_count
+                  type: INT
+                  defaultValueNumeric: 0
+              - column:
+                  name: total_score
+                  type: INT
+                  defaultValueNumeric: 0
+              - column:
+                  name: last_activity_at
+                  type: TIMESTAMP
+        - createTable:
+            tableName: lesson_progress
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_progress_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_lesson_progress_up
+                    references: user_progress(id)
+              - column:
+                  name: lesson_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_lesson_progress_lesson
+                    references: lessons(id)
+              - column:
+                  name: completed
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+              - column:
+                  name: completed_at
+                  type: TIMESTAMP
+        - createTable:
+            tableName: submissions
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_submission_user
+                    references: users(id)
+              - column:
+                  name: assignment_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_submission_assignment
+                    references: assignments(id)
+              - column:
+                  name: submitted_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: score
+                  type: INT
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: checked_by_user_id
+                  type: BIGINT
+                  constraints:
+                    foreignKeyName: fk_submission_checker
+                    references: users(id)
+              - column:
+                  name: checked_at
+                  type: TIMESTAMP
+        - createTable:
+            tableName: submission_answers
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: submission_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_answer_submission
+                    references: submissions(id)
+              - column:
+                  name: quiz_question_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_answer_question
+                    references: quiz_questions(id)
+              - column:
+                  name: selected_option_id
+                  type: BIGINT
+                  constraints:
+                    foreignKeyName: fk_answer_option
+                    references: quiz_options(id)
+              - column:
+                  name: text_answer
+                  type: TEXT
+              - column:
+                  name: is_correct
+                  type: BOOLEAN
